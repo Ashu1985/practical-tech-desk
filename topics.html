@@ -1,0 +1,22 @@
+---
+layout: default
+title: Topics
+description: Browse MyLifeGyan guides by topic.
+permalink: /topics/
+---
+{% assign topics = site.posts | map: 'topic' | uniq | sort %}
+<div class="shell topic-page">
+  <h1>Browse by topic</h1>
+  <nav class="topic-index" aria-label="Guide topics">
+    {% for topic in topics %}<a href="#{{ topic | slugify }}">{{ topic | escape }}</a>{% endfor %}
+  </nav>
+  {% for topic in topics %}
+  <section class="topic-group" id="{{ topic | slugify }}">
+    <h2>{{ topic | escape }}</h2>
+    <div class="post-grid">
+      {% assign posts = site.posts | where: 'topic', topic %}
+      {% for post in posts %}{% include post-card.html post=post %}{% endfor %}
+    </div>
+  </section>
+  {% endfor %}
+</div>

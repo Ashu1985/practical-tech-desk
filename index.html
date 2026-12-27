@@ -1,0 +1,36 @@
+---
+layout: default
+---
+{% assign lead = site.posts | where: 'featured', true | first %}
+{% unless lead %}{% assign lead = site.posts.first %}{% endunless %}
+<section class="hero">
+  <div class="shell hero-grid">
+    <div class="hero-copy">
+      <h1>Practical tech for<br class="wide"> work and everyday life</h1>
+      <p>Build clearer Excel reports, check what AI gives you, and spot digital scams before you act.</p>
+      <a class="button button-primary" href="#guides">Explore the guides <span aria-hidden="true">↓</span></a>
+    </div>
+    {% if lead %}
+    <article class="feature">
+      <a class="feature-image" href="{{ lead.url | relative_url }}" tabindex="-1" aria-hidden="true"><img src="{{ lead.image | relative_url }}" alt="" width="1280" height="720" fetchpriority="high"></a>
+      <div class="feature-text">
+        <p class="topic">{{ lead.topic | escape }}</p>
+        <h2><a href="{{ lead.url | relative_url }}">{{ lead.title | escape }}</a></h2>
+        <a class="feature-link" href="{{ lead.url | relative_url }}">Read the guide <span aria-hidden="true">→</span></a>
+      </div>
+    </article>
+    {% endif %}
+  </div>
+</section>
+<section class="shell guide-section" id="guides" aria-labelledby="guides-title">
+  <div class="section-heading"><h2 id="guides-title">Latest guides</h2><a href="{{ '/topics/' | relative_url }}">Browse by topic <span aria-hidden="true">→</span></a></div>
+  <div class="post-grid">
+    {% for post in site.posts limit: 12 %}{% include post-card.html post=post %}{% endfor %}
+  </div>
+</section>
+<section class="download-band" id="downloads" aria-labelledby="download-title">
+  <div class="shell download-grid">
+    <div><h2 id="download-title">Practise with Excel</h2><p>Download the files used in the Excel MIS tutorials.</p></div>
+    {% include downloads.html %}
+  </div>
+</section>

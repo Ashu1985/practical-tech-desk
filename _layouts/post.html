@@ -1,0 +1,27 @@
+---
+layout: default
+---
+<div class="shell article-shell">
+  <div class="breadcrumb"><a href="{{ '/#guides' | relative_url }}">Guides</a> <span aria-hidden="true">/</span> <a href="{{ '/topics/' | relative_url }}#{{ page.topic | slugify }}">{{ page.topic | escape }}</a></div>
+  <article class="article">
+    <header class="article-header">
+      <h1>{{ page.title | escape }}</h1>
+      <p>{{ page.description | escape }}</p>
+      <time datetime="{{ page.date | date: '%Y-%m-%d' }}">{{ page.date | date: '%-d %B %Y' }}</time>
+    </header>
+    {{ content }}
+    {% if page.videos %}
+    <section class="resource-panel" aria-labelledby="watch-heading">
+      <h2 id="watch-heading">Watch the tutorial</h2>
+      {% if page.video_release %}<p>{{ page.video_release | escape }}</p>{% endif %}
+      <div class="video-links">
+        {% for video in page.videos %}<a class="button" href="{{ video.url }}">{{ video.label | escape }} <span aria-hidden="true">↗</span></a>{% endfor %}
+      </div>
+    </section>
+    {% endif %}
+    <section class="resource-panel" aria-labelledby="free-files">
+      <h2 id="free-files">Free Excel downloads</h2>
+      {% include downloads.html %}
+    </section>
+  </article>
+</div>
