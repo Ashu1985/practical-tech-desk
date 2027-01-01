@@ -4,7 +4,7 @@ description: "Weekly revenue rose 10%, but one product lost sales. Find it, veri
 topic: Practical AI Classes
 image: /assets/practical-ai/class-04.jpg
 date: 2026-12-28 08:03:00 +0530
-video_release: "Scheduled for 5 January 2027 at noon IST in English and 6 PM IST in Hinglish. Each video is private until its release."
+video_release: "Scheduled for 6 January 2027 at noon IST in English and 6 PM IST in Hinglish. Each video is private until its release."
 videos:
   - label: Watch in English
     url: https://youtu.be/0n3SK34jaf0
