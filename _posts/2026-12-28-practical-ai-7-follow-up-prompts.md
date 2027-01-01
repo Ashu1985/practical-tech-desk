@@ -4,7 +4,7 @@ description: "Can a draft pass a number check and still mislead a customer? Impr
 topic: Practical AI Classes
 image: /assets/practical-ai/class-07.jpg
 date: 2026-12-28 10:06:00 +0530
-video_release: "Scheduled for 12 January 2027 at noon IST in English and 6 PM IST in Hinglish. Each video is private until its release."
+video_release: "Scheduled for 10 January 2027 at noon IST in English and 6 PM IST in Hinglish. Each video is private until its release."
 videos:
   - label: Watch in English
     url: https://youtu.be/Qhcr8HVqdQQ
